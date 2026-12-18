@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Turnover Percentage Calculator</title><style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:20px;line-height:1.6}label{display:block;margin:14px 0 4px}input{width:100%;padding:10px;box-sizing:border-box}button{margin-top:18px;padding:11px 22px;cursor:pointer}#result{font-size:1.25rem;font-weight:bold;margin-top:20px}</style></head>
+<body><h1>Calculate Turnover Percentage</h1><p>Turnover percentage = employees who left / average employees x 100. Example: 18 employees left with an average of 120 employees gives 15% turnover.</p>
+<label for="left">Employees who left</label><input id="left" type="number" step="any" placeholder="e.g. 18">
+<label for="avg">Average number of employees</label><input id="avg" type="number" step="any" placeholder="e.g. 120">
+<button id="calc" type="button">Calculate</button><p id="result" aria-live="polite"></p>
+<script>document.getElementById('calc').addEventListener('click',function(){var l=parseFloat(document.getElementById('left').value),a=parseFloat(document.getElementById('avg').value),r=document.getElementById('result');if(isNaN(l)||isNaN(a)||a<=0||l<0){r.textContent='Please enter valid values: average employees must be above zero.';return;}var p=l/a*100;r.textContent='Turnover percentage = '+p.toFixed(2)+'%';});</script></body></html>
